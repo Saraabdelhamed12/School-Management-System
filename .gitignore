@@ -1,0 +1,18 @@
+# Build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Secrets and environment settings
+appsettings.Development.json
+.env
+
+# User-specific files
+*.csproj.user
+
+wwwroot/uploads/
+wwwroot/images/admins/
