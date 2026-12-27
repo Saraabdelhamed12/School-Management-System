@@ -1,0 +1,396 @@
+﻿/* =========================================
+   COURSE DETAILS PAGE
+========================================= */
+
+.page-container {
+    padding: 30px;
+    color: #ffffff;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .page-header p {
+        margin: 0 0 8px;
+        color: #6576b5;
+        font-size: 14px;
+    }
+
+    .page-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .page-header span {
+        display: block;
+        margin-top: 8px;
+        color: #7181b8;
+        font-size: 14px;
+    }
+
+
+/* =========================
+   Back Button
+========================= */
+
+.cancel-btn {
+    text-decoration: none;
+    padding: 11px 18px;
+    border: 1px solid #273568;
+    border-radius: 10px;
+    color: #9daef0;
+    background: #111d4d;
+    transition: 0.3s;
+}
+
+    .cancel-btn:hover {
+        background: #19285e;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+/* =========================
+   Main Course Card
+========================= */
+
+.details-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   Course Header
+========================= */
+
+.course-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #202e5d;
+}
+
+
+/* =========================
+   Course Code
+========================= */
+
+.course-code {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient( 135deg, #633cff, #4b2be0 );
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(92, 55, 255, 0.3);
+}
+
+
+/* =========================
+   Course Main Info
+========================= */
+
+.course-header h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.course-header p {
+    margin: 0;
+    color: #7181b8;
+    font-size: 14px;
+}
+
+
+/* =========================
+   Statistics
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   Stat Card
+========================= */
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #354b91;
+    }
+
+
+    /* Stat Title */
+
+    .stat-card span {
+        display: block;
+        color: #6e7fb9;
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+
+    /* Stat Number */
+
+    .stat-card strong {
+        font-size: 27px;
+        color: #ffffff;
+    }
+
+
+/* =========================
+   Sections Card
+========================= */
+
+.table-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   Section Header
+========================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 26px;
+    border-bottom: 1px solid #202e5d;
+}
+
+    .section-header h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+
+/* =========================
+   Table
+========================= */
+
+.table-card {
+    overflow-x: auto;
+}
+
+    .table-card table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+
+    /* =========================
+   Table Header
+========================= */
+
+    .table-card thead {
+        background: #0d1740;
+    }
+
+    .table-card th {
+        text-align: left;
+        padding: 16px 24px;
+        color: #6576b5;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+
+    /* =========================
+   Table Body
+========================= */
+
+    .table-card td {
+        padding: 18px 24px;
+        border-bottom: 1px solid #202e5d;
+        font-size: 13px;
+        color: #dfe5ff;
+    }
+
+
+    /* =========================
+   Table Row Hover
+========================= */
+
+    .table-card tbody tr {
+        transition: 0.2s;
+    }
+
+        .table-card tbody tr:hover {
+            background: #142052;
+        }
+
+
+    /* =========================
+   Instructor Name
+========================= */
+
+    .table-card td:first-child {
+        color: #9baaf0;
+        font-weight: 600;
+    }
+
+
+    /* =========================
+   Semester
+========================= */
+
+    .table-card td:nth-child(2) {
+        color: #dfe5ff;
+    }
+
+
+    /* =========================
+   Academic Year
+========================= */
+
+    .table-card td:nth-child(3) {
+        color: #8e9fee;
+    }
+
+
+    /* =========================
+   Capacity
+========================= */
+
+    .table-card td:nth-child(4) {
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+
+    /* =========================
+   Last Row
+========================= */
+
+    .table-card tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* =========================
+   Empty State
+========================= */
+
+    .table-card tbody:empty::after {
+        content: "No course sections available.";
+        display: block;
+        text-align: center;
+        padding: 50px 20px;
+        color: #687ab6;
+        font-size: 13px;
+    }
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .page-container {
+        padding: 18px;
+    }
+
+
+    /* Header */
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+
+    /* Course */
+
+    .course-header {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+
+    .course-code {
+        width: 80px;
+        height: 80px;
+        font-size: 17px;
+    }
+
+
+    .course-header h2 {
+        font-size: 22px;
+    }
+
+
+    /* Statistics */
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Table */
+
+    .table-card {
+        overflow-x: auto;
+    }
+
+        .table-card table {
+            min-width: 650px;
+        }
+}

@@ -1,0 +1,825 @@
+﻿/* =====================================================
+   ADMIN PAGES
+===================================================== */
+
+.admins-page,
+.admin-form-page,
+.admin-details-page {
+    padding: 30px;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.admin-header,
+.admin-form-header,
+.admin-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+
+    .admin-header p,
+    .admin-form-header p,
+    .admin-details-header p {
+        margin: 0 0 8px;
+        color: #6576b5;
+        font-size: 13px;
+    }
+
+
+    .admin-header h1,
+    .admin-form-header h1,
+    .admin-details-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+
+    .admin-header span,
+    .admin-form-header span,
+    .admin-details-header span {
+        display: block;
+        margin-top: 8px;
+        color: #7181b8;
+        font-size: 14px;
+    }
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.add-admin-btn,
+.save-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #633cff;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+    .add-admin-btn:hover,
+    .save-admin-btn:hover {
+        background: #7558ff;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(99, 60, 255, 0.25);
+    }
+
+
+.back-admin-btn,
+.cancel-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #273568;
+    border-radius: 10px;
+    background: #111d4d;
+    color: #9daef0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+    .back-admin-btn:hover,
+    .cancel-admin-btn:hover {
+        background: #19285e;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.admin-alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+
+.admin-success-alert {
+    background: rgba(50, 190, 120, 0.12);
+    border: 1px solid rgba(50, 190, 120, 0.2);
+    color: #55d996;
+}
+
+
+.admin-error-alert {
+    background: rgba(230, 70, 90, 0.12);
+    border: 1px solid rgba(230, 70, 90, 0.2);
+    color: #ff7283;
+}
+
+
+/* =====================================================
+   ADMIN TABLE CARD
+===================================================== */
+
+.admin-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+
+    /* =====================================================
+   TABLE HEADER
+===================================================== */
+
+    .admin-table th {
+        text-align: left;
+        padding: 16px 20px;
+        background: #0d1740;
+        color: #6576b5;
+        font-size: 10px;
+        letter-spacing: 0.7px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+
+    .admin-table td {
+        padding: 18px 20px;
+        border-bottom: 1px solid #202e5d;
+        color: #dfe5ff;
+        font-size: 13px;
+    }
+
+
+    .admin-table tbody tr {
+        transition: 0.2s;
+    }
+
+
+        .admin-table tbody tr:hover {
+            background: #142052;
+        }
+
+
+        .admin-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+/* =====================================================
+   ADMIN CELL
+===================================================== */
+
+.admin-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =====================================================
+   ADMIN AVATAR
+===================================================== */
+
+.admin-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #653eff, #4b2bda);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(92, 55, 255, 0.25);
+}
+
+
+    .admin-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+.admin-cell-info strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+
+.admin-cell-info small {
+    display: block;
+    margin-top: 4px;
+    color: #687ab6;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   EMAIL
+===================================================== */
+
+.admin-email {
+    color: #9baaf0;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   ROLE BADGE
+===================================================== */
+
+.admin-role {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: rgba(119, 92, 255, 0.10);
+    color: #9b87ff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   ADMIN ID
+===================================================== */
+
+.admin-id {
+    color: #687ab6;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.admin-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+    .admin-action-buttons form {
+        margin: 0;
+    }
+
+
+.admin-action-btn {
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+/* View */
+
+.admin-view-btn {
+    color: #9baaf0;
+    background: #19275b;
+}
+
+
+    .admin-view-btn:hover {
+        background: #24346f;
+        color: white;
+    }
+
+
+/* Edit */
+
+.admin-edit-btn {
+    color: #8d7aff;
+    background: rgba(119, 92, 255, 0.10);
+}
+
+
+    .admin-edit-btn:hover {
+        background: rgba(119, 92, 255, 0.20);
+    }
+
+
+/* Delete */
+
+.admin-delete-btn {
+    color: #ff7181;
+    background: rgba(230, 70, 90, 0.10);
+}
+
+
+    .admin-delete-btn:hover {
+        background: rgba(230, 70, 90, 0.20);
+    }
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-admin {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+.empty-admin-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+
+.empty-admin h3 {
+    margin: 0 0 8px;
+    color: #ffffff;
+}
+
+
+.empty-admin p {
+    margin-bottom: 20px;
+    color: #687ab6;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.admin-form-card {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+
+    .admin-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+
+    .admin-form-group label {
+        margin-bottom: 8px;
+        color: #9daef0;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+
+    .admin-form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #273568;
+        border-radius: 9px;
+        outline: none;
+        background: #0d1740;
+        color: #ffffff;
+        font-size: 13px;
+        transition: 0.2s;
+    }
+
+
+        .admin-form-group input:focus {
+            border-color: #633cff;
+            box-shadow: 0 0 0 3px rgba(99, 60, 255, 0.10);
+        }
+
+
+        .admin-form-group input::placeholder {
+            color: #53659e;
+        }
+
+
+/* =====================================================
+   VALIDATION
+===================================================== */
+
+.admin-field-error {
+    margin-top: 6px;
+    color: #ff7181;
+    font-size: 11px;
+}
+
+
+.admin-validation-summary {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: rgba(230, 70, 90, 0.10);
+    color: #ff7181;
+    font-size: 12px;
+}
+
+
+    .admin-validation-summary:empty {
+        display: none;
+    }
+
+
+/* =====================================================
+   PASSWORD FIELD
+===================================================== */
+
+.password-input {
+    position: relative;
+}
+
+
+    .password-input input {
+        padding-right: 45px;
+    }
+
+
+.password-hint {
+    margin-top: 6px;
+    color: #687ab6;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #202e5d;
+}
+
+
+/* =====================================================
+   DETAILS CARD
+===================================================== */
+
+.admin-details-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =====================================================
+   DETAILS PROFILE HEADER
+===================================================== */
+
+.admin-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    border-bottom: 1px solid #202e5d;
+}
+
+
+.admin-profile-avatar {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #653eff, #4b2bda);
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(92, 55, 255, 0.25);
+}
+
+
+    .admin-profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+.admin-profile-info h2 {
+    margin: 0 0 7px;
+    font-size: 24px;
+}
+
+
+.admin-profile-info p {
+    margin: 0;
+    color: #7181b8;
+    font-size: 13px;
+}
+
+
+.admin-profile-info .admin-role {
+    margin-top: 10px;
+}
+
+
+/* =====================================================
+   DETAILS STATS
+===================================================== */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid #202e5d;
+}
+
+
+.admin-stat-card {
+    padding: 24px;
+    border-right: 1px solid #202e5d;
+}
+
+
+    .admin-stat-card:last-child {
+        border-right: none;
+    }
+
+
+    .admin-stat-card span {
+        display: block;
+        margin-bottom: 8px;
+        color: #6576b5;
+        font-size: 11px;
+    }
+
+
+    .admin-stat-card strong {
+        color: #e9edff;
+        font-size: 14px;
+        word-break: break-word;
+    }
+
+
+/* =====================================================
+   DETAILS INFORMATION
+===================================================== */
+
+.admin-info-section {
+    padding: 25px 30px;
+}
+
+
+    .admin-info-section h3 {
+        margin: 0 0 20px;
+        color: #ffffff;
+        font-size: 16px;
+    }
+
+
+.admin-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+
+.admin-info-item {
+    padding: 15px;
+    border: 1px solid #202e5d;
+    border-radius: 10px;
+    background: #0d1740;
+}
+
+
+    .admin-info-item span {
+        display: block;
+        margin-bottom: 7px;
+        color: #6576b5;
+        font-size: 10px;
+    }
+
+
+    .admin-info-item strong {
+        color: #dfe5ff;
+        font-size: 13px;
+    }
+
+
+/* =====================================================
+   DETAILS ACTIONS
+===================================================== */
+
+.admin-details-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 22px 30px;
+    border-top: 1px solid #202e5d;
+}
+
+
+    .admin-details-actions form {
+        margin: 0;
+    }
+
+
+.delete-admin-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(230, 70, 90, 0.12);
+    color: #ff7181;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+
+    .delete-admin-btn:hover {
+        background: rgba(230, 70, 90, 0.20);
+        transform: translateY(-2px);
+    }
+
+
+/* =====================================================
+   IMAGE URL PREVIEW
+===================================================== */
+
+.admin-image-preview {
+    margin-top: 10px;
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 1px solid #273568;
+}
+
+
+    .admin-image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .admin-stat-card:nth-child(2) {
+        border-right: none;
+    }
+
+
+    .admin-stat-card:nth-child(-n+2) {
+        border-bottom: 1px solid #202e5d;
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .admins-page,
+    .admin-form-page,
+    .admin-details-page {
+        padding: 18px;
+    }
+
+
+    .admin-header,
+    .admin-form-header,
+    .admin-details-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .admin-form-group.full-width {
+        grid-column: auto;
+    }
+
+
+    .admin-form-card {
+        padding: 20px;
+    }
+
+
+    .admin-profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .admin-stat-card {
+        border-right: none;
+        border-bottom: 1px solid #202e5d;
+    }
+
+
+        .admin-stat-card:last-child {
+            border-bottom: none;
+        }
+
+
+    .admin-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .admin-form-actions,
+    .admin-details-actions {
+        flex-direction: column;
+    }
+
+
+        .admin-form-actions a,
+        .admin-form-actions button,
+        .admin-details-actions a,
+        .admin-details-actions button {
+            width: 100%;
+        }
+}

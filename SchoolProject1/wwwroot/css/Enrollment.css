@@ -1,0 +1,302 @@
+﻿/* =========================
+   Enrollment Page
+========================= */
+
+.enrollment-page {
+    padding: 30px;
+    color: #ffffff;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.enrollment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .enrollment-header p {
+        margin: 0 0 8px;
+        color: #6576b5;
+        font-size: 14px;
+    }
+
+    .enrollment-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .enrollment-header span {
+        display: block;
+        margin-top: 8px;
+        color: #7181b8;
+        font-size: 14px;
+    }
+
+
+/* =========================
+   Card
+========================= */
+
+.enrollment-card,
+.enrollment-table-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #9daef0;
+        font-size: 13px;
+    }
+
+    .form-group select,
+    .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0d1740;
+        border: 1px solid #273568;
+        border-radius: 9px;
+        color: #ffffff;
+        outline: none;
+    }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #6d5cff;
+        }
+
+
+/* =========================
+   Buttons
+========================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.back-section-btn,
+.cancel-section-btn,
+.save-section-btn,
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-section-btn,
+.cancel-section-btn {
+    border: 1px solid #273568;
+    background: #111d4d;
+    color: #9daef0;
+}
+
+.save-section-btn {
+    border: none;
+    background: #633cff;
+    color: white;
+}
+
+    .save-section-btn:hover {
+        background: #5130dc;
+        transform: translateY(-2px);
+    }
+
+.cancel-section-btn:hover,
+.back-section-btn:hover {
+    background: #19285e;
+    color: white;
+}
+
+
+/* =========================
+   Table
+========================= */
+
+.enrollment-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .enrollment-table th {
+        padding: 16px 20px;
+        text-align: left;
+        background: #0d1740;
+        color: #6576b5;
+        font-size: 11px;
+    }
+
+    .enrollment-table td {
+        padding: 18px 20px;
+        border-bottom: 1px solid #202e5d;
+        color: #dfe5ff;
+        font-size: 13px;
+    }
+
+    .enrollment-table tbody tr {
+        transition: 0.2s;
+    }
+
+        .enrollment-table tbody tr:hover {
+            background: #142052;
+        }
+
+
+    /* Course */
+
+    .enrollment-table td strong {
+        display: block;
+        color: white;
+    }
+
+    .enrollment-table td small {
+        display: block;
+        margin-top: 4px;
+        color: #6576b5;
+    }
+
+
+/* =========================
+   Status
+========================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: rgba(119, 92, 255, 0.12);
+    color: #9b87ff;
+    font-size: 11px;
+}
+
+
+/* =========================
+   Grade
+========================= */
+
+.grade-badge {
+    display: inline-block;
+    min-width: 35px;
+    padding: 7px 9px;
+    text-align: center;
+    border-radius: 7px;
+    background: #202e68;
+    color: #b1baff;
+    font-weight: 600;
+}
+
+.no-grade {
+    color: #596a9f;
+    font-size: 18px;
+}
+
+
+/* =========================
+   Actions
+========================= */
+
+.edit-btn {
+    padding: 7px 12px;
+    background: #19275b;
+    color: #9daef0;
+    margin-right: 5px;
+}
+
+    .edit-btn:hover {
+        background: #263774;
+        color: white;
+    }
+
+.delete-btn {
+    border: 1px solid #572b4b;
+    padding: 7px 12px;
+    background: #351c35;
+    color: #e987a8;
+}
+
+    .delete-btn:hover {
+        background: #51243d;
+        color: white;
+    }
+
+
+/* =========================
+   Validation
+========================= */
+
+.text-danger {
+    display: block;
+    margin-top: 6px;
+    color: #ff789d !important;
+    font-size: 12px;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+
+    .enrollment-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .enrollment-table-card {
+        overflow-x: auto;
+    }
+
+    .enrollment-table {
+        min-width: 900px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .enrollment-page {
+        padding: 18px;
+    }
+
+    .enrollment-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+        .form-actions a,
+        .form-actions button {
+            width: 100%;
+        }
+}

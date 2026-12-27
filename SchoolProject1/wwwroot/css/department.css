@@ -1,0 +1,622 @@
+﻿:root {
+    --page-bg: #080f2d;
+    --card-bg: #111a3d;
+    --inner-bg: #1b264d;
+    --border: #26325b;
+    --primary: #7c4dff;
+    --text-primary: #ffffff;
+    --text-secondary: #aab4d0;
+    --text-muted: #7f8bab;
+}
+
+
+/* =========================
+   PAGE
+   ========================= */
+
+.departments-page,
+.department-details-page,
+.department-form-page {
+    min-height: 100vh;
+    padding: 35px 40px 60px;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.page-header,
+.details-header {
+    max-width: 1050px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+.breadcrumb {
+    display: block;
+    margin-bottom: 9px;
+    color: #8996bd;
+    font-size: 13px;
+}
+
+
+.page-header h1,
+.details-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: white;
+}
+
+
+.page-header p,
+.details-header p {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.create-btn,
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+    .create-btn:hover,
+    .save-btn:hover {
+        background: #8d66ff;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+.back-btn,
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: #dce2f0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+    .back-btn:hover,
+    .cancel-btn:hover {
+        background: var(--inner-bg);
+        color: white;
+    }
+
+
+/* =========================
+   CARDS
+   ========================= */
+
+.departments-card,
+.details-card,
+.department-profile-card,
+.department-form-card,
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+.departments-card,
+.details-card {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    overflow: hidden;
+}
+
+
+/* =========================
+   CARD HEADER
+   ========================= */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 25px;
+    border-bottom: 1px solid #202b52;
+}
+
+
+    .card-header h2 {
+        margin: 0 0 5px;
+        color: white;
+        font-size: 18px;
+    }
+
+
+    .card-header p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+
+.counter {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--inner-bg);
+    color: #b5bfd8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   TABLE
+   ========================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+
+thead {
+    background: #0d1533;
+}
+
+
+th {
+    padding: 14px 20px;
+    text-align: left;
+    color: #7f8bab;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+td {
+    padding: 16px 20px;
+    color: #c4cbdd;
+    font-size: 13px;
+    border-bottom: 1px solid #202b52;
+}
+
+
+tbody tr {
+    transition: 0.15s ease;
+}
+
+
+    tbody tr:hover {
+        background: #151f43;
+    }
+
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+/* =========================
+   ACTIONS
+   ========================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+    .actions form {
+        margin: 0;
+    }
+
+
+.details-btn,
+.edit-btn,
+.delete-btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+.details-btn {
+    background: #1b264d;
+    color: #aeb9d5;
+    border: 1px solid #2b375e;
+}
+
+
+.edit-btn {
+    background: rgba(124, 77, 255, 0.12);
+    color: #b7a3ff;
+    border: 1px solid rgba(124, 77, 255, 0.3);
+}
+
+
+.delete-btn {
+    background: rgba(248, 113, 113, 0.10);
+    color: #f58b8b;
+    border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+
+/* =========================
+   FORM
+   ========================= */
+
+.department-form-card {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 30px;
+}
+
+
+.form-header {
+    margin-bottom: 30px;
+}
+
+
+    .form-header p {
+        margin: 0 0 8px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+
+    .form-header h1 {
+        margin: 0 0 7px;
+        color: white;
+        font-size: 27px;
+    }
+
+
+    .form-header span {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cfd5e5;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    .form-control,
+    .form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 13px;
+        border: 1px solid #2a375f;
+        border-radius: 8px;
+        outline: none;
+        background: #0d1533;
+        color: white;
+        font-size: 13px;
+        transition: 0.2s ease;
+    }
+
+
+        .form-control:focus,
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.12);
+        }
+
+
+        .form-control::placeholder,
+        .form-group input::placeholder {
+            color: #687594;
+        }
+
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+
+.text-danger {
+    display: block;
+    margin-top: 6px;
+    color: #f87171;
+    font-size: 12px;
+}
+
+
+/* =========================
+   ALERT
+   ========================= */
+
+.alert {
+    max-width: 1050px;
+    margin: 0 auto 20px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+    .alert.success {
+        background: rgba(74, 222, 128, 0.10);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        color: #72e69a;
+    }
+
+
+    .alert.error {
+        background: rgba(248, 113, 113, 0.10);
+        border: 1px solid rgba(248, 113, 113, 0.25);
+        color: #f58b8b;
+    }
+
+
+/* =========================
+   DEPARTMENT PROFILE
+   ========================= */
+
+.department-profile-card {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+
+.department-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--inner-bg);
+    border: 1px solid var(--border);
+    font-size: 32px;
+}
+
+
+.department-main-info h2 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 24px;
+}
+
+
+.department-main-info p {
+    margin: 0 0 13px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   TAGS
+   ========================= */
+
+.tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+
+    .tags span {
+        padding: 6px 10px;
+        border: 1px solid #2b375e;
+        border-radius: 6px;
+        background: var(--inner-bg);
+        color: #b9c2d9;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+
+/* =========================
+   STATISTICS
+   ========================= */
+
+.statistics {
+    max-width: 1050px;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+.stat-card {
+    padding: 21px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s ease;
+}
+
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #35436e;
+    }
+
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--inner-bg);
+    border: 1px solid #2b375e;
+    font-size: 21px;
+}
+
+
+.stat-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+.stat-card strong {
+    color: white;
+    font-size: 25px;
+}
+
+
+/* =========================
+   EMPTY
+   ========================= */
+
+.empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+
+    .empty h3 {
+        margin: 0 0 7px;
+        color: #dce2ef;
+        font-size: 16px;
+    }
+
+
+    .empty p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .departments-page,
+    .department-details-page,
+    .department-form-page {
+        padding: 25px 20px 45px;
+    }
+
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+
+    .page-header,
+    .details-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .department-profile-card {
+        align-items: flex-start;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .departments-page,
+    .department-details-page,
+    .department-form-page {
+        padding: 20px 12px 40px;
+    }
+
+
+    .department-profile-card {
+        flex-direction: column;
+        padding: 22px;
+    }
+
+
+    .department-form-card {
+        padding: 22px;
+    }
+
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+
+        .form-actions a,
+        .form-actions button {
+            width: 100%;
+        }
+
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,355 @@
+﻿/* =========================
+   Semester Page
+========================= */
+
+.semester-page {
+    padding: 30px;
+    color: #ffffff;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.semester-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .semester-header p {
+        margin: 0 0 8px;
+        color: #6576b5;
+        font-size: 14px;
+    }
+
+    .semester-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .semester-header span {
+        display: block;
+        margin-top: 8px;
+        color: #7181b8;
+        font-size: 14px;
+    }
+
+
+/* =========================
+   Table Card
+========================= */
+
+.semester-table-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+/* =========================
+   Table
+========================= */
+
+.semester-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .semester-table th {
+        padding: 17px 24px;
+        text-align: left;
+        background: #0d1740;
+        color: #6576b5;
+        font-size: 11px;
+        letter-spacing: .5px;
+    }
+
+    .semester-table td {
+        padding: 20px 24px;
+        border-bottom: 1px solid #202e5d;
+        color: #dfe5ff;
+        font-size: 13px;
+    }
+
+    .semester-table tbody tr {
+        transition: .2s;
+    }
+
+        .semester-table tbody tr:hover {
+            background: #142052;
+        }
+
+    .semester-table td strong {
+        color: #ffffff;
+        font-size: 14px;
+    }
+
+
+/* =========================
+   Section Count
+========================= */
+
+.section-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 35px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: #202e68;
+    color: #b1baff;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+
+.add-semester-btn,
+.back-semester-btn,
+.cancel-semester-btn,
+.save-semester-btn,
+.edit-semester-btn,
+.delete-semester-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+
+/* Add */
+
+.add-semester-btn {
+    padding: 11px 18px;
+    background: #633cff;
+    color: white;
+    border: none;
+}
+
+    .add-semester-btn:hover {
+        background: #5130dc;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+/* Back */
+
+.back-semester-btn,
+.cancel-semester-btn {
+    padding: 11px 18px;
+    border: 1px solid #273568;
+    background: #111d4d;
+    color: #9daef0;
+}
+
+    .back-semester-btn:hover,
+    .cancel-semester-btn:hover {
+        background: #19285e;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+/* Save */
+
+.save-semester-btn {
+    padding: 11px 20px;
+    background: #633cff;
+    color: white;
+    border: none;
+}
+
+    .save-semester-btn:hover {
+        background: #5130dc;
+        transform: translateY(-2px);
+    }
+
+
+/* Edit */
+
+.edit-semester-btn {
+    padding: 7px 12px;
+    background: #19275b;
+    color: #9daef0;
+    margin-right: 5px;
+}
+
+    .edit-semester-btn:hover {
+        background: #263774;
+        color: white;
+    }
+
+
+/* Delete */
+
+.delete-semester-btn {
+    padding: 7px 12px;
+    border: 1px solid #572b4b;
+    background: #351c35;
+    color: #e987a8;
+}
+
+    .delete-semester-btn:hover {
+        background: #51243d;
+        color: white;
+    }
+
+
+/* =========================
+   Form Card
+========================= */
+
+.semester-form-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #9daef0;
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0d1740;
+        border: 1px solid #273568;
+        border-radius: 9px;
+        color: #ffffff;
+        outline: none;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #6d5cff;
+        }
+
+
+/* =========================
+   Form Actions
+========================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+
+/* =========================
+   Validation
+========================= */
+
+.text-danger {
+    display: block;
+    margin-top: 6px;
+    color: #ff789d !important;
+    font-size: 12px;
+}
+
+
+/* =========================
+   Messages
+========================= */
+
+.success-message,
+.error-message {
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.success-message {
+    background: rgba(50, 190, 120, .12);
+    border: 1px solid rgba(50, 190, 120, .25);
+    color: #55d996;
+}
+
+.error-message {
+    background: rgba(255, 70, 100, .10);
+    border: 1px solid rgba(255, 70, 100, .25);
+    color: #ff789d;
+}
+
+
+/* =========================
+   Empty State
+========================= */
+
+.empty-state {
+    text-align: center;
+    padding: 50px !important;
+    color: #6576b5 !important;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 800px) {
+
+    .semester-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .semester-table-card {
+        overflow-x: auto;
+    }
+
+    .semester-table {
+        min-width: 700px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .semester-page {
+        padding: 18px;
+    }
+
+    .semester-form-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+        .form-actions a,
+        .form-actions button {
+            width: 100%;
+        }
+}

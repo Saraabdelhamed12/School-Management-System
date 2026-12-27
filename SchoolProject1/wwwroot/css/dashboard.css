@@ -1,0 +1,264 @@
+﻿/* ========================================
+   DASHBOARD
+======================================== */
+
+.dashboard-container {
+    min-height: 100vh;
+    padding: 30px;
+    background: #080f2b;
+    color: white;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-breadcrumb {
+    margin: 0 0 7px;
+    color: #6576b5;
+    font-size: 14px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+.dashboard-header span {
+    color: #7181b8;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+
+.dashboard-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+    .dashboard-stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #633cff;
+    }
+
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #18265a;
+    font-size: 23px;
+}
+
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .stat-content span {
+        color: #7181b8;
+        font-size: 13px;
+    }
+
+    .stat-content strong {
+        font-size: 25px;
+        color: #ffffff;
+    }
+
+
+/* ========================================
+   CHARTS
+======================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+
+.dashboard-card {
+    background: #111d4d;
+    border: 1px solid #1e2c5b;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+
+.card-header {
+    padding: 22px 25px;
+    border-bottom: 1px solid #202e5d;
+}
+
+    .card-header h2 {
+        margin: 0 0 5px;
+        font-size: 19px;
+    }
+
+    .card-header span {
+        color: #7181b8;
+        font-size: 13px;
+    }
+
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    padding: 20px;
+}
+
+
+/* ========================================
+   RECENT ENROLLMENTS
+======================================== */
+
+.recent-card {
+    margin-bottom: 30px;
+}
+
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+    .dashboard-table thead {
+        background: #0d1740;
+    }
+
+
+    .dashboard-table th {
+        padding: 15px 20px;
+        text-align: left;
+        color: #9daef0;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    .dashboard-table td {
+        padding: 17px 20px;
+        border-top: 1px solid #202e5d;
+        color: #dfe5ff;
+        font-size: 14px;
+    }
+
+
+    .dashboard-table tbody tr {
+        transition: 0.2s;
+    }
+
+
+        .dashboard-table tbody tr:hover {
+            background: #162354;
+        }
+
+
+    .dashboard-table td strong {
+        color: white;
+    }
+
+
+/* ========================================
+   STATUS
+======================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #18265a;
+    color: #aebcff;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   EMPTY
+======================================== */
+
+.empty-dashboard {
+    padding: 45px !important;
+    text-align: center;
+    color: #7181b8 !important;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-stat-card {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+}
