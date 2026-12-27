@@ -1,0 +1,174 @@
+﻿@model CreateEnrollmentViewModel
+
+@{
+    ViewData["Title"] = "Create Enrollment";
+}
+
+<div class="enrollment-page">
+
+    <div class="enrollment-header">
+
+        <div>
+            <p>Management / Enrollments / Create</p>
+
+            <h1>Create Enrollment</h1>
+
+            <span>
+                Enroll a student in a course section
+            </span>
+        </div>
+
+        <a asp-action="Enrollment"
+           class="back-section-btn">
+            ← Back to Enrollments
+        </a>
+
+    </div>
+
+
+    <div class="enrollment-card">
+
+        <form asp-action="CreateEnrollment"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="StudentId">
+                    Student
+                </label>
+
+                <select asp-for="StudentId"
+                        asp-items="ViewBag.Students">
+
+                    <option value="">
+                        -- Select Student --
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="StudentId"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="CourseSectionId">
+                    Course Section
+                </label>
+
+                <select asp-for="CourseSectionId"
+                        asp-items="ViewBag.CourseSections">
+
+                    <option value="">
+                        -- Select Course Section --
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="CourseSectionId"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Status">
+                    Status
+                </label>
+
+                <select asp-for="Status">
+
+                    <option value="">
+                        -- Select Status --
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Dropped">
+                        Dropped
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Status"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Grade">
+                    Grade
+                </label>
+
+                <select asp-for="Grade">
+
+                    <option value="">
+                        -- No Grade --
+                    </option>
+
+                    <option value="A">A</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B">B</option>
+                    <option value="B-">B-</option>
+                    <option value="C+">C+</option>
+                    <option value="C">C</option>
+                    <option value="C-">C-</option>
+                    <option value="D">D</option>
+                    <option value="F">F</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a asp-action="Enrollment"
+                   class="cancel-section-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="save-section-btn">
+                    Create Enrollment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

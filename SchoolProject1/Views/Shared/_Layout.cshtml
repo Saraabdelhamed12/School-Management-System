@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>School Admin Dashboard</title>
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/students.css" />
+    <link rel="stylesheet" href="~/css/course-section.css" />
+    <link rel="stylesheet" href="~/css/Enrollment.css" />
+    <link rel="stylesheet" href="~/css/semester.css" />
+    <link rel="stylesheet" href="~/css/classroom.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+    <link rel="stylesheet"href="~/css/instructor-details.css"asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <span>SCHOOL ADMIN</span>
+            </div>
+
+            <nav class="admin-nav">
+
+                <div class="admin-nav-title">
+                    Dashboard
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="Dashboard"
+                   class="active">
+
+                    <i>⌂</i>
+                    <span>Main Dashboard</span>
+
+                </a>
+
+
+                <div class="admin-nav-title">
+                    Management
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="Student">
+
+                    <i>♟</i>
+                    <span>Show All Students</span>
+
+                </a>
+
+
+                <a asp-controller="Admin"
+                   asp-action="Instructors">
+
+                    <i>♟</i>
+                    <span>Show All Instructors</span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="Courses">
+
+                    <i>♟</i>
+                    <span>Show All Courses</span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="Departments">
+
+                    <i>♟</i>
+                    <span>Show All Departments</span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="CourseSection">
+
+                    <i>♟</i>
+                    <span>Show All Courses Section</span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="Enrollment">
+
+                    <i>♟</i>
+                    <span>Show All Enrollments </span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="Semester">
+
+                    <i>♟</i>
+                    <span>Show All Semester </span>
+
+                </a>
+                <a asp-controller="Admin"
+                   asp-action="Classroom">
+
+                    <i>♟</i>
+                    <span>Show All Classroom </span>
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Admins">
+
+                    <i>♟</i>
+                    <span>Show All Admins </span>
+
+                </a>
+            </nav>
+
+
+            <!-- Admin profile -->
+
+            <div class="admin-sidebar-bottom">
+
+                <div class="admin-profile-mini">
+
+                    
+                    <a asp-controller="Admin"
+                   asp-action="Profile" asp-route-id=18>
+                  
+                    <div class="admin-profile-info">
+                         <div class="admin-avatar">
+                        A
+                    </div>
+                        <strong>Admin</strong>
+
+                        
+
+                    </div>
+
+                </a>
+                    
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="admin-main">
+
+            <!-- TOP BAR -->
+
+            
+
+
+            <!-- PAGE CONTENT -->
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+
+    @RenderSection("Scripts", required: false)
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+
+</body>
+
+</html>

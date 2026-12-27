@@ -1,0 +1,416 @@
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-container">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+            <p class="dashboard-breadcrumb">
+                Management / Dashboard
+            </p>
+
+            <h1>Dashboard</h1>
+
+            <span>
+                Overview of your school management system
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- ================= STAT CARDS ================= -->
+
+    <div class="stats-grid">
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <div class="stat-content">
+                <span>Total Students</span>
+                <strong>@Model.TotalStudents</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                👨‍🏫
+            </div>
+
+            <div class="stat-content">
+                <span>Total Instructors</span>
+                <strong>@Model.TotalInstructors</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div class="stat-content">
+                <span>Total Courses</span>
+                <strong>@Model.TotalCourses</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                🏢
+            </div>
+
+            <div class="stat-content">
+                <span>Departments</span>
+                <strong>@Model.TotalDepartments</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                📋
+            </div>
+
+            <div class="stat-content">
+                <span>Course Sections</span>
+                <strong>@Model.TotalCourseSections</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                📝
+            </div>
+
+            <div class="stat-content">
+                <span>Enrollments</span>
+                <strong>@Model.TotalEnrollments</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                🏫
+            </div>
+
+            <div class="stat-content">
+                <span>Classrooms</span>
+                <strong>@Model.TotalClassrooms</strong>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div class="stat-content">
+                <span>Semesters</span>
+                <strong>@Model.TotalSemesters</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CHARTS ================= -->
+
+    <div class="charts-grid">
+
+        <!-- Department Chart -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Students by Department</h2>
+
+                    <span>
+                        Distribution of students across departments
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="departmentChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <!-- Enrollment Status -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Enrollment Overview</h2>
+
+                    <span>
+                        Enrollment status distribution
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="enrollmentChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RECENT ENROLLMENTS ================= -->
+
+    <div class="dashboard-card recent-card">
+
+        <div class="card-header">
+
+            <div>
+                <h2>Recent Enrollments</h2>
+
+                <span>
+                    Latest student enrollments
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Instructor</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.RecentEnrollments.Any())
+                    {
+                        foreach (var enrollment in Model.RecentEnrollments)
+                        {
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        @enrollment.StudentName
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @enrollment.CourseName
+                                </td>
+
+                                <td>
+                                    @enrollment.InstructorName
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge">
+                                        @enrollment.Status
+                                    </span>
+
+                                </td>
+
+                                <td>
+                                    @enrollment.EnrollmentDate.ToString("dd MMM yyyy")
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="5"
+                                class="empty-dashboard">
+                                No recent enrollments found.
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Styles {
+
+    <link rel="stylesheet"
+          href="~/css/dashboard.css" />
+
+}
+
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // ============================
+        // Department Chart
+        // ============================
+
+        const departmentLabels = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.DepartmentStatistics.Select(x => x.DepartmentName)
+            )
+        );
+
+        const departmentData = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.DepartmentStatistics.Select(x => x.StudentCount)
+            )
+        );
+
+
+        const departmentCtx =
+            document.getElementById('departmentChart');
+
+
+        new Chart(departmentCtx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: departmentLabels,
+
+                datasets: [
+
+                    {
+                        label: 'Students',
+
+                        data: departmentData,
+
+                        borderWidth: 0,
+
+                        borderRadius: 8
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        // ============================
+        // Enrollment Chart
+        // ============================
+
+        const enrollmentStatuses = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.EnrollmentStatistics.Select(x => x.Status)
+            )
+        );
+
+        const enrollmentCounts = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.EnrollmentStatistics.Select(x => x.Count)
+            )
+        );
+
+        const ctx = document.getElementById('enrollmentChart');
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: enrollmentStatuses,
+                datasets: [{
+                    data: enrollmentCounts
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+    </script>
+
+}

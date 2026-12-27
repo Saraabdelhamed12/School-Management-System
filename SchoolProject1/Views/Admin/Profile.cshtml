@@ -1,0 +1,216 @@
+﻿@model SchoolProject1.ViewModels.Admin.AdminProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" />
+
+<div class="admin-details-page">
+
+    <!-- HEADER -->
+
+    <div class="admin-details-header">
+
+        <div>
+
+            <p>MY ACCOUNT</p>
+
+            <h1>My Profile</h1>
+
+            <span>
+                View and manage your administrator profile
+            </span>
+
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="EditProfile"
+           asp-route-id="@Model.Id"
+           class="add-admin-btn">
+            Edit Profile
+        </a>
+
+    </div>
+
+
+    <!-- PROFILE CARD -->
+
+    <div class="admin-details-card">
+
+
+        <!-- PROFILE HEADER -->
+
+        <div class="admin-profile-header">
+
+            <div class="admin-profile-avatar">
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image"
+                         alt="@Model.Name" />
+                }
+                else
+                {
+                    @(Model.Name?.Length > 0
+                        ? Model.Name.Substring(0, 1).ToUpper()
+                        : "?")
+                }
+
+            </div>
+
+
+            <div class="admin-profile-info">
+
+                <h2>
+                    @Model.Name
+                </h2>
+
+                <p>
+                    @Model.Email
+                </p>
+
+                <span class="admin-role">
+                    @Model.Role
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="admin-stats-grid">
+
+            <div class="admin-stat-card">
+
+                <span>
+                    ADMIN ID
+                </span>
+
+                <strong>
+                    #@Model.Id
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    ROLE
+                </span>
+
+                <strong>
+                    @Model.Role
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    ACCOUNT
+                </span>
+
+                <strong>
+                    Active
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="admin-info-section">
+
+            <h3>
+                Personal Information
+            </h3>
+
+
+            <div class="admin-info-grid">
+
+                <div class="admin-info-item">
+
+                    <span>
+                        FULL NAME
+                    </span>
+
+                    <strong>
+                        @Model.Name
+                    </strong>
+
+                </div>
+
+
+                <div class="admin-info-item">
+
+                    <span>
+                        EMAIL ADDRESS
+                    </span>
+
+                    <strong>
+                        @Model.Email
+                    </strong>
+
+                </div>
+
+
+                <div class="admin-info-item">
+
+                    <span>
+                        SYSTEM ROLE
+                    </span>
+
+                    <strong>
+                        @Model.Role
+                    </strong>
+
+                </div>
+
+
+                <div class="admin-info-item">
+
+                    <span>
+                        ADMIN ID
+                    </span>
+
+                    <strong>
+                        #@Model.Id
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="admin-details-actions">
+
+            <a asp-controller="Admin"
+               asp-action="Admins"
+               class="cancel-admin-btn">
+                Back
+            </a>
+
+
+            <a asp-controller="Admin"
+               asp-action="EditProfile"
+               asp-route-id="@Model.Id"
+               class="admin-action-btn admin-edit-btn">
+                Edit Profile
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

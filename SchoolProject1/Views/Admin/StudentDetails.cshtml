@@ -1,0 +1,400 @@
+﻿@using SchoolProject1.ViewModels.Admin
+@model StudentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+@section Styles {
+
+    <link rel="stylesheet"
+          href="~/css/student-details.css" />
+
+}
+
+<div class="student-details-page">
+
+    <!-- Breadcrumb -->
+    <div class="details-breadcrumb">
+        <span>Management</span>
+        <span>/</span>
+        <span>Students</span>
+        <span>/</span>
+        <strong>Student Details</strong>
+    </div>
+
+
+    <!-- Header -->
+    <div class="student-page-header">
+
+        <div>
+            <h1>Student Profile</h1>
+
+            <p>
+                View student information and academic record
+            </p>
+        </div>
+
+        <a asp-action="Student"
+           class="back-btn">
+
+            ← Back to Students
+
+        </a>
+
+    </div>
+
+
+    <!-- Profile Card -->
+    <div class="student-profile-card">
+        <img src="@(string.IsNullOrEmpty(Model.Image)
+            ? "/images/default_student.jpg"
+            : Model.Image)"
+             alt="@Model.Name"
+             class="student-image" />
+
+        
+
+        <div class="student-main-info ">
+
+            <h2>
+                @Model.Name
+            </h2>
+
+            <p class="student-id">
+                Student ID: #@Model.Id
+            </p>
+
+            <div class="student-tags">
+
+                <span class="profile-tag">
+                    @Model.Major
+                </span>
+
+                <span class="profile-tag">
+                    @Model.DepartmentName
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-gpa">
+
+            <span>Current GPA</span>
+
+            <strong>
+                @Model.GPA.ToString("0.00")
+            </strong>
+
+            <small>
+                / 4.00
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+    <div class="student-statistics">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div>
+                <span>Total Courses</span>
+
+                <strong>
+                    @Model.TotalCourses
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon completed-icon">
+                ✓
+            </div>
+
+            <div>
+                <span>Completed</span>
+
+                <strong>
+                    @Model.CompletedCourses
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon current-icon">
+                ◷
+            </div>
+
+            <div>
+                <span>In Progress</span>
+
+                <strong>
+                    @Model.CurrentCourses
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon gpa-icon">
+                ★
+            </div>
+
+            <div>
+                <span>GPA</span>
+
+                <strong>
+                    @Model.GPA.ToString("0.00")
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Personal Information -->
+    <div class="details-section">
+
+        <div class="section-header">
+
+            <div>
+                <h2>Personal Information</h2>
+
+                <p>
+                    Student basic information
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="personal-info-grid">
+
+            <div class="info-item">
+
+                <span class="info-label">
+                    Full Name
+                </span>
+
+                <strong>
+                    @Model.Name
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span class="info-label">
+                    Email Address
+                </span>
+
+                <strong>
+                    @Model.Email
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span class="info-label">
+                    Major
+                </span>
+
+                <strong>
+                    @Model.Major
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span class="info-label">
+                    Department
+                </span>
+
+                <strong>
+                    @Model.DepartmentName
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Academic Record -->
+    <div class="details-section academic-section">
+
+        <div class="section-header">
+
+            <div>
+                <h2>Academic Record</h2>
+
+                <p>
+                    All courses enrolled by this student
+                </p>
+            </div>
+
+            <span class="course-count">
+                @Model.TotalCourses Courses
+            </span>
+
+        </div>
+
+
+        @if (Model.Enrollments.Any())
+        {
+            <div class="academic-table-wrapper">
+
+                <table class="academic-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>COURSE</th>
+
+                            <th>INSTRUCTOR</th>
+
+                            <th>GRADE</th>
+
+                            <th>STATUS</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var enrollment in Model.Enrollments)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <div class="course-info">
+
+                                        <div class="course-icon">
+                                            @if (!string.IsNullOrEmpty(enrollment.CourseSection.Course?.Title))
+                                            {
+                                                @enrollment.CourseSection.Course.Title.Substring(0, 1).ToUpper()
+                                            }
+                                            else
+                                            {
+                                                <span>?</span>
+                                            }
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                @enrollment.CourseSection.Course?.Title
+                                            </strong>
+
+                                            <small>
+                                                @enrollment.CourseSection.Course?.Credits Credits
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="instructor-name">
+                                        @enrollment.CourseSection.Instructor?.Name
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    @if (!string.IsNullOrEmpty(enrollment.Grade))
+                                    {
+                                        <span class="grade-badge">
+                                            @enrollment.Grade
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="no-grade">
+                                            —
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <td>
+
+                                    @if (enrollment.Status == "Completed")
+                                    {
+                                        <span class="status-badge completed">
+                                            Completed
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge progress">
+                                            @enrollment.Status
+                                        </span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h3>No Courses Yet</h3>
+
+                <p>
+                    This student is not enrolled in any courses.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

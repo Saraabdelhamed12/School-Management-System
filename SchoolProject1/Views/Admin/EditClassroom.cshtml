@@ -1,0 +1,135 @@
+﻿@model EditClassroomViewModel
+
+@{
+    ViewData["Title"] = "Edit Classroom";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+            <p>Management / Classrooms / Edit</p>
+
+            <h1>Edit Classroom</h1>
+
+            <span>
+                Update classroom information
+            </span>
+        </div>
+
+        <a asp-action="Classroom"
+           class="back-btn">
+            ← Back to Classrooms
+        </a>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <form asp-action="EditClassroom"
+              method="post">
+
+            <input type="hidden"
+                   asp-for="Id" />
+
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Name">
+                    Classroom Name
+                </label>
+
+                <input asp-for="Name" />
+
+                <span asp-validation-for="Name"
+                      class="validation-message">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Building">
+                    Building
+                </label>
+
+                <input asp-for="Building" />
+
+                <span asp-validation-for="Building"
+                      class="validation-message">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Capacity">
+                    Capacity
+                </label>
+
+                <input asp-for="Capacity"
+                       type="number"
+                       min="1"
+                       max="1000" />
+
+                <span asp-validation-for="Capacity"
+                      class="validation-message">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Location">
+                    Location
+                </label>
+
+                <input asp-for="Location" />
+
+                <span asp-validation-for="Location"
+                      class="validation-message">
+                </span>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a asp-action="Classroom"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="primary-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

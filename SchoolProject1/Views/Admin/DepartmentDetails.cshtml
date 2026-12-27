@@ -1,0 +1,460 @@
+﻿@model DepartmentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="department-details-page">
+
+
+    <!-- HEADER -->
+
+    <div class="details-header">
+
+        <div>
+
+            <span class="breadcrumb">
+                Management / Departments / Details
+            </span>
+
+            <h1>
+                Department Details
+            </h1>
+
+            <p>
+                View department information and members
+            </p>
+
+        </div>
+
+
+        <a asp-action="Departments"
+           class="back-btn">
+
+            ← Back to Departments
+
+        </a>
+
+    </div>
+
+
+
+    <!-- DEPARTMENT PROFILE -->
+
+    <div class="department-profile-card">
+
+        <div class="department-icon">
+            🏢
+        </div>
+
+        <div class="department-main-info">
+
+            <h2>
+                @Model.DepartmentName
+            </h2>
+
+            <p>
+                Department ID: #@Model.Id
+            </p>
+
+            <div class="tags">
+
+                <span>
+                    @Model.Location
+                </span>
+
+                <span>
+                    Academic Department
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="statistics">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <div>
+
+                <span>
+                    Students
+                </span>
+
+                <strong>
+                    @Model.StudentsCount
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👨‍🏫
+            </div>
+
+            <div>
+
+                <span>
+                    Instructors
+                </span>
+
+                <strong>
+                    @Model.InstructorsCount
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div>
+
+                <span>
+                    Courses
+                </span>
+
+                <strong>
+                    @Model.CoursesCount
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STUDENTS -->
+
+    <div class="details-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Students
+                </h2>
+
+                <p>
+                    Students belonging to this department
+                </p>
+
+            </div>
+
+            <span class="counter">
+                @Model.StudentsCount
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Major</th>
+                        <th>GPA</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Students.Any())
+                    {
+                        foreach (var student in Model.Students)
+                        {
+                            <tr>
+
+                                <td>
+                                    #@student.Id
+                                </td>
+
+                                <td>
+                                    @student.Name
+                                </td>
+
+                                <td>
+                                    @student.Email
+                                </td>
+
+                                <td>
+                                    @student.Major
+                                </td>
+
+                                <td>
+                                    @student.GPA
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty">
+                                    <h3>No Students</h3>
+                                    <p>
+                                        No students belong
+                                        to this department.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- INSTRUCTORS -->
+
+    <div class="details-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Instructors
+                </h2>
+
+                <p>
+                    Instructors working in this department
+                </p>
+
+            </div>
+
+            <span class="counter">
+                @Model.InstructorsCount
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Office</th>
+                        <th>Hire Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Instructors.Any())
+                    {
+                        foreach (var instructor in Model.Instructors)
+                        {
+                            <tr>
+
+                                <td>
+                                    #@instructor.Id
+                                </td>
+
+                                <td>
+                                    @instructor.Name
+                                </td>
+
+                                <td>
+                                    @instructor.Email
+                                </td>
+
+                                <td>
+                                    @instructor.OfficeNumber
+                                </td>
+
+                                <td>
+                                    @instructor.HireDate.ToString("dd MMM yyyy")
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="5">
+
+                                <div class="empty">
+
+                                    <h3>
+                                        No Instructors
+                                    </h3>
+
+                                    <p>
+                                        No instructors belong
+                                        to this department.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- COURSES -->
+
+    <div class="details-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>
+                    Courses
+                </h2>
+
+                <p>
+                    Courses offered by this department
+                </p>
+
+            </div>
+
+            <span class="counter">
+                @Model.CoursesCount
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Code</th>
+                        <th>Title</th>
+                        <th>Credits</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @if (Model.Courses.Any())
+                    {
+                        foreach (var course in Model.Courses)
+                        {
+                            <tr>
+
+                                <td>
+                                    #@course.Id
+                                </td>
+
+                                <td>
+                                    @course.Code
+                                </td>
+
+                                <td>
+                                    @course.Title
+                                </td>
+
+                                <td>
+                                    @course.Credits
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="4">
+
+                                <div class="empty">
+
+                                    <h3>
+                                        No Courses
+                                    </h3>
+
+                                    <p>
+                                        No courses are offered
+                                        by this department.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

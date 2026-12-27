@@ -1,0 +1,117 @@
+﻿@using SchoolProject1.ViewModels
+@using SchoolProject1.ViewModels.Admin
+@model EditStudViewModel
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="student-form-page">
+
+    <div class="student-form-card">
+
+        <div class="form-header">
+
+            <p>Management / Students / Edit</p>
+
+            <h1>Edit Student</h1>
+
+            <span>
+                Update student information
+            </span>
+
+        </div>
+
+
+        <form asp-action="EditStudentDB"
+              method="post">
+
+            
+              <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+
+                <label asp-for="Name">
+                    Student Name
+                </label>
+
+                <input asp-for="Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+
+            </div>
+            <div class="form-group">
+
+                <label asp-for="Email">
+                    Student Email
+                </label>
+
+                <input asp-for="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Major">
+                    Major
+                </label>
+
+                <input asp-for="Major" />
+                <span asp-validation-for="Major" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="GPA">
+                    GPA
+                </label>
+
+                <input asp-for="GPA"
+                   
+                       min="0"
+                       max="4" />
+               <span asp-validation-for="GPA" class="text-danger"></span>
+
+
+            </div>
+            <div class="form-group">
+
+                <label asp-for="DepartmentId">Department</label>
+                <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-control">
+                    <option value="">-- Select Department --</option>
+                </select>
+                <span asp-validation-for="DepartmentId" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a asp-action="Student"
+                   class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="save-btn">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

@@ -1,0 +1,186 @@
+﻿@model SchoolProject1.ViewModels.Admin.EditAdminProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" />
+
+<div class="admin-form-page">
+
+    <!-- HEADER -->
+
+    <div class="admin-form-header">
+
+        <div>
+
+            <p>MY ACCOUNT</p>
+
+            <h1>Edit Profile</h1>
+
+            <span>
+                Update your administrator profile information
+            </span>
+
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Profile"
+           asp-route-id="@Model.Id"
+           class="back-admin-btn">
+            ← Back to Profile
+        </a>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="admin-form-card">
+
+        <form asp-controller="Admin"
+              asp-action="EditProfile"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="Id"
+                   type="hidden" />
+
+
+            <div asp-validation-summary="ModelOnly"
+                 class="admin-validation-summary">
+            </div>
+
+
+            <div class="admin-form-grid">
+
+
+                <!-- NAME -->
+
+                <div class="admin-form-group">
+
+                    <label asp-for="Name">
+                        Full Name
+                    </label>
+
+                    <input asp-for="Name"
+                           placeholder="Enter your full name" />
+
+                    <span asp-validation-for="Name"
+                          class="admin-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="admin-form-group">
+
+                    <label asp-for="Email">
+                        Email Address
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           placeholder="Enter your email" />
+
+                    <span asp-validation-for="Email"
+                          class="admin-field-error">
+                    </span>
+
+                </div>
+
+
+                <!-- CURRENT IMAGE -->
+
+                <div class="admin-form-group">
+
+                    <label>
+                        Current Profile Image
+                    </label>
+
+                    @if (!string.IsNullOrEmpty(Model.CurrentImage))
+                    {
+                        <div class="admin-image-preview">
+
+                            <img src="@Model.CurrentImage"
+                                 alt="@Model.Name" />
+
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="password-hint">
+                            No profile image uploaded.
+                        </span>
+                    }
+
+                </div>
+
+
+                <!-- NEW IMAGE -->
+
+                <div class="admin-form-group">
+
+                    <label asp-for="Image">
+                        Change Profile Image
+                    </label>
+
+                    <input asp-for="Image"
+                           type="file"
+                           accept="image/*" />
+
+                    <span asp-validation-for="Image"
+                          class="admin-field-error">
+                    </span>
+
+                    <span class="password-hint">
+                        Leave empty to keep your current image.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="admin-form-actions">
+
+                <a asp-controller="Admin"
+                   asp-action="Profile"
+                   asp-route-id="@Model.Id"
+                   class="cancel-admin-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="save-admin-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

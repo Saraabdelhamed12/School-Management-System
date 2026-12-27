@@ -1,0 +1,250 @@
+﻿@model SchoolProject1.ViewModels.Admin.AdminViewModel
+
+@{
+    ViewData["Title"] = "Admin Details";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" />
+
+<div class="admin-details-page">
+
+    <!-- HEADER -->
+
+    <div class="admin-details-header">
+
+        <div>
+
+            <p>ADMINISTRATION</p>
+
+            <h1>Admin Details</h1>
+
+            <span>
+                View administrator account information
+            </span>
+
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Admins"
+           class="back-admin-btn">
+            ← Back to Admins
+        </a>
+
+    </div>
+
+
+    <!-- DETAILS CARD -->
+
+    <div class="admin-details-card">
+
+
+        <!-- PROFILE HEADER -->
+
+        <div class="admin-profile-header">
+
+            <div class="admin-profile-avatar">
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image"
+                         alt="@Model.Name" />
+                }
+                else
+                {
+                    @(Model.Name?.Length > 0
+                        ? Model.Name.Substring(0, 1).ToUpper()
+                        : "?")
+                }
+
+            </div>
+
+
+            <div class="admin-profile-info">
+
+                <h2>
+                    @Model.Name
+                </h2>
+
+                <p>
+                    @Model.Email
+                </p>
+
+                <span class="admin-role">
+                    @Model.Role
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="admin-stats-grid">
+
+
+            <!-- ID -->
+
+            <div class="admin-stat-card">
+
+                <span>
+                    ADMIN ID
+                </span>
+
+                <strong>
+                    #@Model.Id
+                </strong>
+
+            </div>
+
+
+            <!-- ROLE -->
+
+            <div class="admin-stat-card">
+
+                <span>
+                    ROLE
+                </span>
+
+                <strong>
+                    @Model.Role
+                </strong>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="admin-stat-card">
+
+                <span>
+                    EMAIL
+                </span>
+
+                <strong>
+                    @Model.Email
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="admin-info-section">
+
+            <h3>
+                Account Information
+            </h3>
+
+
+            <div class="admin-info-grid">
+
+
+                <!-- NAME -->
+
+                <div class="admin-info-item">
+
+                    <span>
+                        FULL NAME
+                    </span>
+
+                    <strong>
+                        @Model.Name
+                    </strong>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="admin-info-item">
+
+                    <span>
+                        EMAIL ADDRESS
+                    </span>
+
+                    <strong>
+                        @Model.Email
+                    </strong>
+
+                </div>
+
+
+                <!-- ROLE -->
+
+                <div class="admin-info-item">
+
+                    <span>
+                        SYSTEM ROLE
+                    </span>
+
+                    <strong>
+                        @Model.Role
+                    </strong>
+
+                </div>
+
+
+                <!-- ID -->
+
+                <div class="admin-info-item">
+
+                    <span>
+                        ADMIN ID
+                    </span>
+
+                    <strong>
+                        #@Model.Id
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="admin-details-actions">
+
+
+            <a asp-controller="Admin"
+               asp-action="Admins"
+               class="cancel-admin-btn">
+                Back
+            </a>
+
+
+            <a asp-controller="Admin"
+               asp-action="EditAdmin"
+               asp-route-id="@Model.Id"
+               class="admin-action-btn admin-edit-btn">
+                Edit Admin
+            </a>
+
+
+            <form asp-controller="Admin"
+                  asp-action="DeleteAdmin"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this admin?');">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="delete-admin-btn">
+                    Delete Admin
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

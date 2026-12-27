@@ -1,0 +1,242 @@
+﻿@model EditCourseSectionViewModel
+
+@{
+    ViewData["Title"] = "Edit Course Section";
+}
+
+
+@* <div class="student-form-page">
+
+<div class="student-form-card"> *@
+<div class="course-section-form-page">
+
+    <div class="section-page-header">
+
+    <div>
+        <p>Management / Course Sections / Create</p>
+        <h1>Create Course Section</h1>
+        <span>Add a new section to the system</span>
+    </div>
+
+    <a asp-action="CourseSection" class="back-section-btn">
+        ← Back to Course Sections
+    </a>
+
+</div>
+
+
+    <div class="section-form-card">
+
+        <form asp-action="EditCourseSection"
+              method="post">
+
+            <input type="hidden"
+                   asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="section-form-group">
+
+                    <label asp-for="CourseId">
+                        Course
+                    </label>
+
+                    <select asp-for="CourseId"
+                            asp-items="ViewBag.Courses">
+
+                        <option value="">
+                            -- Select Course --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="CourseId"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="InstructorId">
+                        Instructor
+                    </label>
+
+                    <select asp-for="InstructorId"
+                            asp-items="ViewBag.Instructors">
+
+                        <option value="">
+                            -- Select Instructor --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="InstructorId"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="SemesterId">
+                        Semester
+                    </label>
+
+                    <select asp-for="SemesterId"
+                            asp-items="ViewBag.Semesters">
+
+                        <option value="">
+                            -- Select Semester --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="SemesterId"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="ClassroomId">
+                        Classroom
+                    </label>
+
+                    <select asp-for="ClassroomId"
+                            asp-items="ViewBag.Classrooms">
+
+                        <option value="">
+                            -- No Classroom --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="ClassroomId"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="Day">
+                        Day
+                    </label>
+
+                    <select asp-for="Day">
+
+                        <option value="">
+                            -- Select Day --
+                        </option>
+
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+
+                    </select>
+
+                    <span asp-validation-for="Day"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="Capacity">
+                        Capacity
+                    </label>
+
+                    <input asp-for="Capacity"
+                           type="number"
+                           min="1"
+                           max="500" />
+
+                    <span asp-validation-for="Capacity"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="StartTime">
+                        Start Time
+                    </label>
+
+                    <input asp-for="StartTime"
+                           type="time" />
+
+                    <span asp-validation-for="StartTime"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+
+                <div class="section-form-group">
+
+                    <label asp-for="EndTime">
+                        End Time
+                    </label>
+
+                    <input asp-for="EndTime"
+                           type="time" />
+
+                    <span asp-validation-for="EndTime"
+                          class="field-error">
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-form-actions">
+
+                <a asp-action="CourseSection"
+                   class="cancel-section-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="save-section-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+@* </div>
+</div> *@
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

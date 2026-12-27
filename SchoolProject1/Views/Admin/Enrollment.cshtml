@@ -1,0 +1,146 @@
+﻿@model List<EnrollmentViewModel>
+
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<div class="enrollment-page">
+
+    <div class="enrollment-header">
+
+        <div>
+
+            <p>Management / Enrollments</p>
+
+            <h1>Enrollments</h1>
+
+            <span>
+                Manage student course enrollments
+            </span>
+
+        </div>
+
+        <a asp-action="CreateEnrollment"
+           class="save-section-btn">
+
+            + Add Enrollment
+
+        </a>
+
+    </div>
+
+
+    <div class="enrollment-table-card">
+
+        <table class="enrollment-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Course</th>
+
+                    <th>Instructor</th>
+
+                    <th>Semester</th>
+
+                    <th>Status</th>
+
+                    <th>Grade</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @item.StudentName
+                        </td>
+
+                        <td>
+                            <strong>
+                                @item.CourseCode
+                            </strong>
+
+                            <small>
+                                @item.CourseName
+                            </small>
+                        </td>
+
+                        <td>
+                            @item.InstructorName
+                        </td>
+
+                        <td>
+                            @item.SemesterName
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge">
+                                @item.Status
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            @if (!string.IsNullOrEmpty(item.Grade))
+                            {
+                                <span class="grade-badge">
+                                    @item.Grade
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="no-grade">
+                                    —
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <a asp-action="EditEnrollment"
+                               asp-route-id="@item.Id"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <form asp-action="DeleteEnrollment"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  style="display:inline">
+
+                                <button type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirm('Are you sure?')">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

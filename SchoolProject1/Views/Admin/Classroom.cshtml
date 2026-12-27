@@ -1,0 +1,158 @@
+﻿@model List<ClassroomViewModel>
+
+@{
+    ViewData["Title"] = "Classrooms";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+            <p>Management / Classrooms</p>
+
+            <h1>Classrooms</h1>
+
+            <span>
+                Manage classrooms and their information
+            </span>
+        </div>
+
+        <a asp-action="CreateClassroom"
+           class="primary-btn">
+            + Add Classroom
+        </a>
+
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert success-alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert error-alert">
+            @TempData["Error"]
+        </div>
+    }
+
+
+    <div class="table-card">
+
+        <div class="section-header">
+
+            <div>
+                <h2>All Classrooms</h2>
+
+                <span>
+                    Total: @Model.Count
+                </span>
+            </div>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Building</th>
+                    <th>Capacity</th>
+                    <th>Location</th>
+                    <th>Total Sections</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    int counter = 1;
+
+                    foreach (var classroom in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @counter
+                            </td>
+
+                            <td>
+                                <strong>
+                                    @classroom.Name
+                                </strong>
+                            </td>
+
+                            <td>
+                                @classroom.Building
+                            </td>
+
+                            <td>
+                                <span class="capacity-badge">
+                                    @classroom.Capacity
+                                </span>
+                            </td>
+
+                            <td>
+                                @classroom.Location
+                            </td>
+
+                            <td>
+                                @classroom.TotalSections
+                            </td>
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <a asp-action="EditClassroom"
+                                       asp-route-id="@classroom.Id"
+                                       class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form asp-action="DeleteClassroom"
+                                          asp-route-id="@classroom.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this classroom?');">
+
+                                        <button type="submit"
+                                                class="delete-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        counter++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7"
+                            class="empty-state">
+                            No classrooms found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

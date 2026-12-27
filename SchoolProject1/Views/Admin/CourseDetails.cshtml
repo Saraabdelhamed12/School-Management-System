@@ -1,0 +1,166 @@
+﻿@model CourseDetailsViewModel
+@section Styles {
+    <link rel="stylesheet" href="~/css/course-details.css" />
+}@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+
+            <p>
+                Management / Courses / Details
+            </p>
+
+            <h1>
+                Course Details
+            </h1>
+
+            <span>
+                View course information and sections
+            </span>
+
+        </div>
+
+
+        <a asp-action="Courses"
+           class="cancel-btn">
+            ← Back to Courses
+        </a>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <div class="course-header">
+
+            <div class="course-code">
+                @Model.Code
+            </div>
+
+            <div>
+
+                <h2>
+                    @Model.Title
+                </h2>
+
+                <p>
+                    @Model.DepartmentName
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <span>
+                    Credits
+                </span>
+
+                <strong>
+                    @Model.Credits
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Total Sections
+                </span>
+
+                <strong>
+                    @Model.TotalSections
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Total Students
+                </span>
+
+                <strong>
+                    @Model.TotalStudents
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <div class="section-header">
+
+            <h2>
+                Course Sections
+            </h2>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Instructor</th>
+
+                    <th>Semester</th>
+
+                    <th>Academic Year</th>
+
+                    <th>Capacity</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var sec in Model.CourseSections)
+                {
+                    <tr>
+
+                        <td>
+                            @sec.Instructor?.Name
+                        </td>
+
+                        <td>
+                            @sec.Semester?.Name
+                        </td>
+
+                        <td>
+                            @sec.Semester?.AcademicYear
+                        </td>
+
+                        <td>
+                            @sec.Capacity
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

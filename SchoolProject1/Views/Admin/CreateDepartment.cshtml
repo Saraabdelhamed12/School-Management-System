@@ -1,0 +1,76 @@
+﻿@using SchoolProject1.ViewModels
+@using SchoolProject1.ViewModels.Admin
+@model CreateDepartmentViewModel
+@{
+    ViewData["Title"] = "Create Department";
+}
+
+<div class="student-form-page">
+
+    <div class="student-form-card">
+
+        <div class="form-header">
+
+            <p>Management / Department / Create</p>
+
+            <h1>Create Cours</h1>
+
+            <span>
+                Add a new Department to the system
+            </span>
+
+        </div>
+
+
+        <form asp-action="CreateDepartmentDB" method="post">
+           <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group">
+
+                <label asp-for="DepartmentName">Department Name</label>
+                <input asp-for="DepartmentName" placeholder="Enter Department name" />
+                <span asp-validation-for="DepartmentName" class="text-danger"></span>
+
+
+            </div>
+            <div class="form-group">
+
+                <label asp-for="Location">Location</label>
+                <input asp-for="Location" placeholder="Enter Location" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+
+
+            </div>
+
+            <div class="form-actions">
+
+                <a asp-action="Departments" class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="save-btn">
+
+                    Create Department
+
+                </button>
+
+            </div>
+
+        </form>
+        @section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/student-name-validation.js"></script>
+}
+
+    </div>
+
+</div>
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+

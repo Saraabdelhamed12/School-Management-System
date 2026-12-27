@@ -1,0 +1,96 @@
+﻿@using SchoolProject1.ViewModels
+@using SchoolProject1.ViewModels.Admin
+@model CreateCourseViewModel
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="student-form-page">
+
+    <div class="student-form-card">
+
+        <div class="form-header">
+
+            <p>Management / Courses / Create</p>
+
+            <h1>Create Cours</h1>
+
+            <span>
+                Add a new Course to the system
+            </span>
+
+        </div>
+
+
+        <form asp-action="CreateCourseDB" method="post">
+         <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group">
+
+                <label asp-for="Title">Course Name</label>
+                <input asp-for="Title" placeholder="Enter Course name" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+
+
+            </div>
+            <div class="form-group">
+
+                <label asp-for="Code">Code</label>
+                <input asp-for="Code" placeholder="Enter Code" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Credits">Credits</label>
+                <input asp-for="Credits" placeholder="Enter Credits" />
+                <span asp-validation-for="Credits" class="text-danger"></span>
+
+            </div>
+
+
+           
+            <div class="form-group">
+
+                <label asp-for="DepartmentId">Department</label>
+                <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-control">
+                    <option value="">-- Select Department --</option>
+                </select>
+                <span asp-validation-for="DepartmentId" class="text-danger"></span>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a asp-action="Cources" class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="save-btn">
+
+                    Create Course
+
+                </button>
+
+            </div>
+
+        </form>
+        @section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/student-name-validation.js"></script>
+}
+
+    </div>
+
+</div>
+@* validation in client side  *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+
